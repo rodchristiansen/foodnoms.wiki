@@ -10,7 +10,7 @@ use the tool, because reads and writes have very different requirements.
 
 ## The guides
 
-| | |
+| Guide | What it covers |
 |---|---|
 | [Getting Started](Getting-Started) | Install, run `doctor`, ask your first questions |
 | [What Runs Unattended](What-Runs-Unattended) | Which commands work over SSH, with the screen locked, from a phone |
