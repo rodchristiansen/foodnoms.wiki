@@ -44,6 +44,35 @@ That lets a new build be tested before it takes over.
 A substring test here once reported the write path healthy while every write failed with
 "Couldn't find shortcut".
 
+## It files itself into a folder
+
+Every build is moved into the Shortcuts folder named by `folder:` in `intents.yaml` — Nutrition
+here — by a one-shot filer Shortcut that `--publish` generates, imports, runs and sweeps. Two
+things had to be learned for that to work, and both are worth knowing beyond this tool.
+
+The folder's identifier is not stored where you would look. `ZCOLLECTION` is abandoned; the
+twenty folders are objects inside the Library record's `ZDATA`, a `crdt`-tagged protobuf
+document. `foodnomsctl-bridge --folders` decodes it and prints every folder by name.
+
+And an App Intents entity literal is `title`/`subtitle`/`identifier` — the shape the editor
+writes when you pick a folder by hand — with the identifier being the bare collection UUID. The
+`identifier`/`displayString` envelope that the *Shortcut* entity in the very same action accepts
+falls straight through to the folder picker. That shape was established by driving the editor
+headlessly over `AXUIElement`: click the Folder token, press the popover row, close, read the
+plist back. The recipe is in `docs/app-intents.md`.
+
+`--file <bridge>` files an installed bridge on its own. `--no-folder` skips the step.
+
+## Importing is not silent
+
+`open -a Shortcuts <file>` puts up an "Add Shortcut" preview window and installs nothing until
+it is confirmed. The window has no title and its buttons have no accessible names, so it is
+invisible to a name-based check — and previews stack: every later import lands behind the first
+unconfirmed one, which reads as "the import failed" while the file sits one Return away.
+`--publish` confirms it for you: it records the Shortcuts window count, opens the file, waits
+for the count to rise, then activates Shortcuts and sends Return. That needs the shell to have
+Accessibility.
+
 ## What silently swallows an import
 
 Three things, none of which report an error:
@@ -52,6 +81,8 @@ Three things, none of which report an error:
 - **An open Shortcuts editor window.** Close it and retry.
 - **A bare `open`.** `open file.shortcut` hands the file to LaunchServices, which returns 0
   having installed nothing, and `-600` when Shortcuts is not running. Always `open -a Shortcuts`.
+- **An unconfirmed preview from an earlier import.** See above; close stale previews via their
+  close button, or confirm them.
 
 Because of all this, never assume an import worked — read the library back.
 

@@ -72,6 +72,13 @@ numbered name.
 
 ## An import did nothing
 
+Most likely it did something: it opened an "Add Shortcut" preview that nobody confirmed, and
+every import after it is queued behind it. `--publish` confirms its own preview; for anything
+else, `activate` Shortcuts and press Return once per pending preview, or close them via their
+close buttons. Then the causes below.
+
+## An import did nothing (other causes)
+
 Three silent causes: a locked screen, an open Shortcuts editor window, or a bare `open` instead
 of `open -a Shortcuts`. Close the editor, unlock, and verify by reading the library back rather
 than assuming — and copy the `-wal` when you read it, or you may be looking at a stale snapshot.
@@ -88,6 +95,13 @@ at once, and write verification giving up before FoodNoms had committed. See
 Dates are stored in UTC; the app buckets by local day. A bare `YYYY-MM-DD` passed to `--date`
 logs at noon deliberately, because midnight is the boundary a timezone offset pushes across.
 `edit --to` converts before writing back for the same reason.
+
+## The bridge is not in its folder
+
+`foodnomsctl-bridge --file "<bridge name>"` files an installed bridge. If it reports a picker,
+the folder literal did not bind — check that the folder still exists under that name with
+`--folders`; the identifier is read fresh from the Library record each time, so a renamed folder
+just needs `folder:` in `intents.yaml` updated.
 
 ## Everything worked yesterday and now nothing does
 

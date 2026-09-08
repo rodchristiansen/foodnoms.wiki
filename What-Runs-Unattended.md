@@ -42,6 +42,14 @@ With the screen unlocked:
 With the screen locked, `log` returns in about a tenth of a second having queued the request,
 and the drain agent logs it within a minute of the Mac becoming usable.
 
+## Publishing the bridge
+
+`foodnomsctl-bridge --publish` is unattended too, with one more requirement: the shell needs
+**Accessibility** as well as Full Disk Access, because the import preview is confirmed with a
+keystroke and the folder step drives Shortcuts through `AXUIElement`. With that, a build stamps
+itself, imports, confirms, files itself into its folder and becomes the bridge the CLI uses — no
+clicks. Without it, every import looks like it failed.
+
 ## The macro rule
 
 `log` **requires calories, protein, carbs and fat.** FoodNoms is configured with
