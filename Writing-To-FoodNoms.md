@@ -50,6 +50,27 @@ foodnomsctl create-food "Cold Brew" --barcode 0123456789012 --serving-size "250 
 Creates a library entry rather than logging one. Once it exists, it is scannable and
 `resolve`-able like anything else.
 
+It takes the whole nutrient panel `CreateFoodIntent` accepts, not just the four macros: the
+fat breakdown, cholesterol, sodium, fiber and sugars, caffeine, every vitamin and every
+mineral, plus `--serving-grams` for what the serving weighs. Units are FoodNoms' own — grams
+for macros, mg for minerals and the water-soluble vitamins, mcg for vitamins A, D, K and B12,
+folate, biotin, selenium, chromium, molybdenum and iodine. Supplements are the reason the
+panel is complete: a capsule is 0 kcal and all micronutrients, and until this the only way
+to give FoodNoms those numbers was typing them into the app.
+
+```bash
+foodnomsctl create-food "Ultra Zinc 50 mg (New Roots)" --brand "New Roots Herbal" \
+  --barcode 628747109765 --serving-size "1 capsule" \
+  --calories 0 --protein 0 --carbs 0 --fat 0 \
+  --zinc 50 --vitamin-b6 67 --riboflavin 15 --niacin 8 --thiamin 6 --molybdenum 200
+```
+
+Give a supplement explicit zeros for protein, carbs and fat: FoodNoms asks for a missing macro
+in a dialog when the food is later logged, and a dialog never returns on a headless run.
+`foodnomsctl create-food --help` lists every flag. The bridge has to be a build that carries
+the panel (2026.09.07.2327 or later): an older one accepts the same request and writes the
+food with macros only, which is worse than refusing because the food then exists.
+
 ## `goal` — today's goal
 
 ```bash
@@ -63,7 +84,10 @@ hour later is not the same answer, and a stale one is worse than none.
 ## What a write actually does
 
 1. The request is written to a file in the queue.
-2. If the screen is locked, it stops there and returns immediately.
+2. The Shortcut runs whether or not the screen is locked — the entry lands either way. What
+   a locked screen changes is that `shortcuts run` itself may never return, which is why
+   the CLI judges the write by the store rather than by the exit. Only *importing* a
+   Shortcut needs the screen.
 3. Otherwise FoodNoms is launched if it is not running — an intent dispatched at a closed
    FoodNoms fails silently, which is how nine backdated entries were once lost.
 4. The Shortcut runs.
