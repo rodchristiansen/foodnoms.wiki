@@ -46,17 +46,17 @@ it back to a plain `.json` name to retry it, once you are satisfied it did not l
 
 ## `shortcuts run` hangs
 
-Almost always a locked screen. Confirm:
+Not the screen lock — runs execute while locked. Three real causes, in order of likelihood:
 
-```bash
-ioreg -n Root -d1 -a | grep -A1 CGSSessionScreenIsLocked
-```
+- **No `-i`.** `shortcuts run` with no input file reads stdin to EOF before it starts; under an
+  agent harness stdin is a pipe that never closes. `sample <pid>` shows
+  `NSFileHandle.readToEnd()`. Pass `-i <file>` or `< /dev/null`.
+- **A dialog is waiting.** A FoodNoms prompt for a missing macro, a picker from an entity that
+  did not bind, or a shortcut that shows its own result. Cancel it and the run ends.
+- **A pending run is holding the queue** for one of the reasons above; runs behind it wait.
 
-`<true/>` means locked, and no Shortcut will run or import until it is not. Absent means
-unlocked.
-
-The other cause is a FoodNoms dialog waiting for input — see the macro rule above. Cancel it,
-and the run will end.
+Importing, unlike running, does need the screen: each signed file opens a preview that must
+be confirmed.
 
 ## "Couldn't find shortcut"
 

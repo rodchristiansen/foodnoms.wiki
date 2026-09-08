@@ -33,8 +33,7 @@ request safe on disk instead of hanging and losing it:
 
 ```
 $ foodnomsctl log "Cold brew" --calories 15 --protein 1 --carbs 0 --fat 0
-queued — the screen is locked. It will be logged automatically when this Mac is
-unlocked, or now from the phone.
+logged Cold brew
 ```
 
 ## Draining

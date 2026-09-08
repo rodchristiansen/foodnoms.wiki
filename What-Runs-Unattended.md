@@ -21,34 +21,23 @@ FoodNoms closed, and while the Mac's screen is locked.
 
 All take `--json`. This is the surface you can drive from a phone with no caveats at all.
 
-## Writes: an unlocked GUI session
+## Writes: run while locked; imports need the screen
 
-macOS has no command that invokes another app's App Intent directly, so every write goes through
-a Shortcut — and **Shortcuts does not run while the screen is locked.** `shortcuts run` hangs
-until something kills it, and importing a Shortcut silently does nothing. Neither reports an
-error, which is what makes this so easy to misdiagnose.
+Writes dispatch App Intents through a Shortcut, and `shortcuts run` executes while the Mac
+is locked — verified with the lock state read before, between and after a silent control, a
+direct FoodNoms intent, and the real bridge dispatch. `log` completes in about a second,
+locked or not, and `goal` in a few. Every write is still queued to a file first, so one that
+does not land stays pending for `flush` or the drain agent.
 
-That is not a limitation `foodnomsctl` can remove; it is what the only supported write path
-costs. What it does instead is refuse to lose the write. See [The Write Queue](The-Write-Queue).
+What needs the screen is **importing** a Shortcut: each signed file opens an "Add Shortcut"
+preview that must be confirmed, so `--publish` is an unlocked-Mac operation. The generator
+confirms the preview itself through Accessibility.
 
-With the screen unlocked:
-
-| Command | Typical |
-|---|---|
-| `log` | ~1.3s |
-| `goal` | ~3s |
-| `delete` | ~2.4s |
-
-With the screen locked, `log` returns in about a tenth of a second having queued the request,
-and the drain agent logs it within a minute of the Mac becoming usable.
-
-## Publishing the bridge
-
-`foodnomsctl-bridge --publish` is unattended too, with one more requirement: the shell needs
-**Accessibility** as well as Full Disk Access, because the import preview is confirmed with a
-keystroke and the folder step drives Shortcuts through `AXUIElement`. With that, a build stamps
-itself, imports, confirms, files itself into its folder and becomes the bridge the CLI uses — no
-clicks. Without it, every import looks like it failed.
+Two things look exactly like "locked blocks runs" and are not. `shortcuts run` with no `-i`
+reads stdin to EOF before it starts, so under an agent harness whose stdin never closes the
+run never begins — `sample` shows the CLI in `NSFileHandle.readToEnd()`. And a shortcut that
+shows its result (Show Result, Choose from List) blocks until someone clicks, so a runtime
+control must be a silent one.
 
 ## The macro rule
 
