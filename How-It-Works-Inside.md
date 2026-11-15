@@ -9,7 +9,7 @@ Useful when something looks wrong and you need to know whether to believe it.
 ```
 
 The directory name is a random UUID that differs per machine, so it cannot be hardcoded.
-`foodnomsctl` walks the containers and matches each one's identity plist against FoodNoms'
+`foodnomsctl` walks the containers and matches each one's identity plist against Foodnoms'
 bundle id.
 
 Two abandoned stores remain on disk and both look plausible — a Core Data store in the app group
@@ -19,7 +19,7 @@ produces confident, years-stale answers, so `doctor` names them explicitly as sk
 ## Snapshot before read
 
 The store is copied — with its `-wal` and `-shm` sidecars — to a temporary path before every
-query. A running FoodNoms never contends on the write-ahead log, reads are consistent, and the
+query. A running Foodnoms never contends on the write-ahead log, reads are consistent, and the
 app never notices.
 
 Copying the sidecars is not optional. Without the `-wal` you read from the last checkpoint,
@@ -81,6 +81,6 @@ with the foods written in.
 
 ## The schema is not a contract
 
-These are GRDB internals, not a published API, and FoodNoms has already migrated once.
+These are GRDB internals, not a published API, and Foodnoms has already migrated once.
 `foodnomsctl doctor` is the tripwire: it fails loudly when the shape moves rather than returning
 quietly wrong answers.

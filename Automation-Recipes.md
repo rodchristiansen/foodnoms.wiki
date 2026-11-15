@@ -60,7 +60,7 @@ foodnomsctl search "skyr" --json | jq -r '.[] | "\(.count)  \(.name)  \(.last_lo
 foodnomsctl barcodes --json > known-foods.json
 ```
 
-FoodNoms has no headless barcode lookup — both search intents present a picker — so anything
+Foodnoms has no headless barcode lookup — both search intents present a picker — so anything
 scanning on a phone needs the answer exported ahead of time.
 
 ## Log a whole meal, unattended
@@ -80,7 +80,7 @@ q "Steelhead Salmon"      580 53  1 39
 foodnomsctl flush
 ```
 
-All four macros are required — see [Writing to FoodNoms](Writing-To-FoodNoms).
+All four macros are required — see [Writing to Foodnoms](Writing-To-Foodnoms).
 
 ## Check whether writes are possible right now
 

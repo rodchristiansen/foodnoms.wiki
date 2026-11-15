@@ -1,8 +1,8 @@
-# Writing to FoodNoms
+# Writing to Foodnoms
 
 Nothing in this tool ever writes the database. The store is CloudKit-mirrored, so a row inserted
 behind the app's back gets no CKRecord — it never reaches your phone, and it can leave the
-export bookkeeping inconsistent with the object graph. Every write goes through FoodNoms' own
+export bookkeeping inconsistent with the object graph. Every write goes through Foodnoms' own
 App Intents instead, which is the same split [RemCTL](https://github.com/viticci/remctl) uses
 for Reminders.
 
@@ -13,7 +13,7 @@ generated Shortcut. See [The Bridge Shortcut](The-Bridge-Shortcut).
 
 Two things will bite otherwise.
 
-**`log` requires four macros.** Calories, protein, carbs and fat. FoodNoms is configured with
+**`log` requires four macros.** Calories, protein, carbs and fat. Foodnoms is configured with
 `requireMacros`, and a missing one produces a *dialog*, not an error — which on a headless run
 means the Shortcut hangs forever. `foodnomsctl` refuses up front and names what is missing. Pass
 `0` where a macro really is zero. Fiber, sugars and sodium are optional.
@@ -29,7 +29,7 @@ foodnomsctl log "Mediterranean Salad" --date "2026-09-03 12:30" \
   --calories 560 --protein 18 --carbs 48 --fat 34
 ```
 
-`--date` writes to an earlier day. A bare `YYYY-MM-DD` logs at noon, deliberately: FoodNoms
+`--date` writes to an earlier day. A bare `YYYY-MM-DD` logs at noon, deliberately: Foodnoms
 buckets by local day and midnight is the boundary a timezone offset pushes across.
 
 `--fiber`, `--sugars` and `--sodium` are available and optional.
@@ -52,11 +52,11 @@ Creates a library entry rather than logging one. Once it exists, it is scannable
 
 It takes the whole nutrient panel `CreateFoodIntent` accepts, not just the four macros: the
 fat breakdown, cholesterol, sodium, fiber and sugars, caffeine, every vitamin and every
-mineral, plus `--serving-grams` for what the serving weighs. Units are FoodNoms' own — grams
+mineral, plus `--serving-grams` for what the serving weighs. Units are Foodnoms' own — grams
 for macros, mg for minerals and the water-soluble vitamins, mcg for vitamins A, D, K and B12,
 folate, biotin, selenium, chromium, molybdenum and iodine. Supplements are the reason the
 panel is complete: a capsule is 0 kcal and all micronutrients, and until this the only way
-to give FoodNoms those numbers was typing them into the app.
+to give Foodnoms those numbers was typing them into the app.
 
 ```bash
 foodnomsctl create-food "Ultra Zinc 50 mg (New Roots)" --brand "New Roots Herbal" \
@@ -65,7 +65,7 @@ foodnomsctl create-food "Ultra Zinc 50 mg (New Roots)" --brand "New Roots Herbal
   --zinc 50 --vitamin-b6 67 --riboflavin 15 --niacin 8 --thiamin 6 --molybdenum 200
 ```
 
-Give a supplement explicit zeros for protein, carbs and fat: FoodNoms asks for a missing macro
+Give a supplement explicit zeros for protein, carbs and fat: Foodnoms asks for a missing macro
 in a dialog when the food is later logged, and a dialog never returns on a headless run.
 `foodnomsctl create-food --help` lists every flag. The bridge has to be a build that carries
 the panel (2026.09.07.2327 or later): an older one accepts the same request and writes the
@@ -88,8 +88,8 @@ hour later is not the same answer, and a stale one is worse than none.
    a locked screen changes is that `shortcuts run` itself may never return, which is why
    the CLI judges the write by the store rather than by the exit. Only *importing* a
    Shortcut needs the screen.
-3. Otherwise FoodNoms is launched if it is not running — an intent dispatched at a closed
-   FoodNoms fails silently, which is how nine backdated entries were once lost.
+3. Otherwise Foodnoms is launched if it is not running — an intent dispatched at a closed
+   Foodnoms fails silently, which is how nine backdated entries were once lost.
 4. The Shortcut runs.
 5. The store is polled until the entry appears.
 6. The request is moved to `done`.

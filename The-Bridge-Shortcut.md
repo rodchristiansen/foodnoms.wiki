@@ -2,7 +2,7 @@
 
 macOS has no command that invokes another app's App Intent directly. The only supported path is
 a Shortcut, so every write goes through exactly one: the CLI hands it a JSON request, it
-dispatches on a `command` key to the matching FoodNoms intent, and returns the result.
+dispatches on a `command` key to the matching Foodnoms intent, and returns the result.
 
 One Shortcut rather than one per intent, because installing a suite of twelve is a chore and
 they drift apart. Generated rather than hand-built, because a dispatcher is N branches of
@@ -22,14 +22,14 @@ Needs **PyYAML** (`pip3 install pyyaml`). This is the only third-party dependenc
 ## Naming, and why it matters more than it should
 
 **Importing never replaces.** A Shortcut already in the library under that name stays, and the
-import either is refused or arrives as `FoodNomsCTL Bridge 2`. The `shortcuts` CLI is
+import either is refused or arrives as `FoodnomsCTL Bridge 2`. The `shortcuts` CLI is
 `run`/`list`/`view`/`sign` — it cannot delete — so a rebuild under the canonical name can
 install nothing while the old build keeps answering.
 
 Set which Shortcut the CLI dispatches to:
 
 ```bash
-export FOODNOMSCTL_BRIDGE="FoodNomsCTL Bridge 3"
+export FOODNOMSCTL_BRIDGE="FoodnomsCTL Bridge 3"
 ```
 
 That lets a new build be tested before it takes over.
@@ -37,8 +37,8 @@ That lets a new build be tested before it takes over.
 `doctor` matches the bridge by **exact name** and names any near-miss:
 
 ```
-  [WARN] write path: "FoodNomsCTL Bridge" not installed — reads work, writes will fail.
-  [note] "FoodNomsCTL Bridge 3" is in the library but is not the name the CLI runs.
+  [WARN] write path: "FoodnomsCTL Bridge" not installed — reads work, writes will fail.
+  [note] "FoodnomsCTL Bridge 3" is in the library but is not the name the CLI runs.
 ```
 
 A substring test here once reported the write path healthy while every write failed with
@@ -98,7 +98,7 @@ device.
 
 ## Which intents are wrapped
 
-Five: `log`, `create-food`, `delete`, `entries`, `goal`. FoodNoms ships 45.
+Five: `log`, `create-food`, `delete`, `entries`, `goal`. Foodnoms ships 45.
 
 Nine only open UI. Most of the rest are reads the store answers faster and in more detail —
 wrapping `GetFoodEntriesIntent` would be strictly worse than `foodnomsctl day` — so what is left

@@ -1,7 +1,7 @@
 # Reading Your Library
 
 Every read is fast, offline, and safe to run at any time — the store is copied before it is
-opened, so a running FoodNoms never contends on the write-ahead log, and nothing is ever written
+opened, so a running Foodnoms never contends on the write-ahead log, and nothing is ever written
 back.
 
 Every command takes `--json`.
@@ -60,7 +60,7 @@ foodnomsctl resolve-meal "Benny - Yolks Salmon"
 ```
 
 `meals` lists saved Meals with their items. `resolve-meal` returns the meal's UUID — the same
-identifier FoodNoms' log intent takes — so a Shortcut can reference a saved meal by name instead
+identifier Foodnoms' log intent takes — so a Shortcut can reference a saved meal by name instead
 of by a UUID pasted in by hand.
 
 ## `barcodes` — the scan table
@@ -70,7 +70,7 @@ foodnomsctl barcodes
 foodnomsctl barcodes --json
 ```
 
-Every barcode your library knows and the food behind it. Useful because FoodNoms offers no
+Every barcode your library knows and the food behind it. Useful because Foodnoms offers no
 headless way to resolve a barcode — both of its search intents present a picker — so anything on
 a phone needs the answer exported ahead of time.
 

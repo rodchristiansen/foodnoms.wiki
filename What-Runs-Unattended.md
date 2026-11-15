@@ -10,7 +10,7 @@ metadata.
 ## Reads: no GUI, no app, no unlock
 
 These open a snapshot of the database and touch no other process. They work over SSH, with
-FoodNoms closed, and while the Mac's screen is locked.
+Foodnoms closed, and while the Mac's screen is locked.
 
 | Command | Typical |
 |---|---|
@@ -25,7 +25,7 @@ All take `--json`. This is the surface you can drive from a phone with no caveat
 
 Writes dispatch App Intents through a Shortcut, and `shortcuts run` executes while the Mac
 is locked — verified with the lock state read before, between and after a silent control, a
-direct FoodNoms intent, and the real bridge dispatch. `log` completes in about a second,
+direct Foodnoms intent, and the real bridge dispatch. `log` completes in about a second,
 locked or not, and `goal` in a few. Every write is still queued to a file first, so one that
 does not land stays pending for `flush` or the drain agent.
 
@@ -41,7 +41,7 @@ control must be a silent one.
 
 ## The macro rule
 
-`log` **requires calories, protein, carbs and fat.** FoodNoms is configured with
+`log` **requires calories, protein, carbs and fat.** Foodnoms is configured with
 `requireMacros`, and when one is missing it does not fail — it puts up its own dialog ("How much
 total fat?") and waits. On a headless run nobody can answer that, so the Shortcut never returns.
 
@@ -49,7 +49,7 @@ total fat?") and waits. On a headless run nobody can answer that, so the Shortcu
 
 ```
 $ foodnomsctl log "Cold brew" --calories 15 --protein 1
-log needs --carbs, --fat: FoodNoms is configured to require calories, protein,
+log needs --carbs, --fat: Foodnoms is configured to require calories, protein,
 carbs and fat, and it asks for a missing one in a dialog rather than failing —
 which never returns on a headless run. Pass 0 if a macro really is zero.
 ```
@@ -58,7 +58,7 @@ Fiber, sugars and sodium are genuinely optional. Pass `0` where a macro really i
 
 ## What is deliberately not available
 
-Three FoodNoms intents would be useful and are not wrapped, because none of them can run without
+Three Foodnoms intents would be useful and are not wrapped, because none of them can run without
 a human:
 
 - **`SearchFoodnomsDatabaseIntent`** and **`SearchFoodLibraryIntent`** present the food picker

@@ -4,7 +4,7 @@ Run `foodnomsctl doctor` first. It is the answer to most of what follows.
 
 ## Reads return nothing, or data that stops years ago
 
-FoodNoms has moved its database twice, and both earlier stores are still on disk and still
+Foodnoms has moved its database twice, and both earlier stores are still on disk and still
 populated — one stops in 2022, the other in 2025. Point at either and every command answers
 confidently with stale data.
 
@@ -23,11 +23,11 @@ rather than in iCloud.
 ## `log` says it needs macros
 
 ```
-log needs --carbs, --fat: FoodNoms is configured to require calories, protein,
+log needs --carbs, --fat: Foodnoms is configured to require calories, protein,
 carbs and fat...
 ```
 
-Working as intended. FoodNoms would otherwise put up a dialog and wait forever. Pass `0` if the
+Working as intended. Foodnoms would otherwise put up a dialog and wait forever. Pass `0` if the
 macro really is zero. Fiber, sugars and sodium are optional.
 
 ## A write says "queued" and nothing happens
@@ -51,7 +51,7 @@ Not the screen lock — runs execute while locked. Three real causes, in order o
 - **No `-i`.** `shortcuts run` with no input file reads stdin to EOF before it starts; under an
   agent harness stdin is a pipe that never closes. `sample <pid>` shows
   `NSFileHandle.readToEnd()`. Pass `-i <file>` or `< /dev/null`.
-- **A dialog is waiting.** A FoodNoms prompt for a missing macro, a picker from an entity that
+- **A dialog is waiting.** A Foodnoms prompt for a missing macro, a picker from an entity that
   did not bind, or a shortcut that shows its own result. Cancel it and the run ends.
 - **A pending run is holding the queue** for one of the reasons above; runs behind it wait.
 
@@ -64,7 +64,7 @@ The bridge is not installed under the name the CLI dispatches to. `doctor` names
 Either rebuild it or point at what is there:
 
 ```bash
-export FOODNOMSCTL_BRIDGE="FoodNomsCTL Bridge 3"
+export FOODNOMSCTL_BRIDGE="FoodnomsCTL Bridge 3"
 ```
 
 Remember that importing never replaces, so a rebuild may have landed beside the old copy under a
@@ -86,7 +86,7 @@ than assuming — and copy the `-wal` when you read it, or you may be looking at
 ## Duplicate entries
 
 Two known causes, both fixed, both worth recognising if you see them again: two drainers running
-at once, and write verification giving up before FoodNoms had committed. See
+at once, and write verification giving up before Foodnoms had committed. See
 [The Write Queue](The-Write-Queue) for what stops them and
 [Correcting the Log](Correcting-The-Log) for cleaning up.
 
@@ -105,6 +105,6 @@ just needs `folder:` in `intents.yaml` updated.
 
 ## Everything worked yesterday and now nothing does
 
-The schema is FoodNoms' internal shape, not a published API, and it has already migrated once
+The schema is Foodnoms' internal shape, not a published API, and it has already migrated once
 from Core Data. `doctor` fails loudly on schema drift rather than returning quietly wrong
 answers — that is what it is for.

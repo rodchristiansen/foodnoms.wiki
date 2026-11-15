@@ -7,7 +7,7 @@ python3 -m unittest discover -s tests -v
 ```
 
 Stdlib `unittest` over a synthetic store built by `tests/fixture.py`, so the suite needs neither
-FoodNoms nor your data and runs on Linux. CI covers macOS and Linux on Python 3.10 and 3.13.
+Foodnoms nor your data and runs on Linux. CI covers macOS and Linux on Python 3.10 and 3.13.
 
 ## What is worth testing
 
@@ -34,7 +34,7 @@ If you add a query, add a row that would break it when written naively.
 
 ## House rules
 
-- **Never write the FoodNoms store.** It is CloudKit-mirrored; a row inserted behind the app's
+- **Never write the Foodnoms store.** It is CloudKit-mirrored; a row inserted behind the app's
   back never syncs. Writes go through App Intents.
 - **Never write `~/Library/Shortcuts/Shortcuts.sqlite`.** Same reason, worse blast radius.
 - **Snapshot before reading**, with the `-wal` and `-shm`, or you may read a stale checkpoint.
@@ -59,6 +59,6 @@ parameter breaks the whole bridge — including commands that are fine.
 
 ## Feature requests upstream
 
-Constraints that only FoodNoms can lift are collected in
+Constraints that only Foodnoms can lift are collected in
 [docs/feature-requests.md](https://github.com/rodchristiansen/foodnomsctl/blob/main/docs/feature-requests.md). Add to it rather than working around
 something silently.

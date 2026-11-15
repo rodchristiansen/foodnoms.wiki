@@ -32,10 +32,10 @@ foodnomsctl doctor
   [OK]   16495 logged entries, newest 2026-09-05 20:21:44
   [OK]   6340 distinct foods
   [OK]   55 saved meals
-  [OK]   write path: "FoodNomsCTL Bridge" installed
+  [OK]   write path: "FoodnomsCTL Bridge" installed
 ```
 
-The `[note]` lines are not warnings. FoodNoms has moved its database twice and both earlier
+The `[note]` lines are not warnings. Foodnoms has moved its database twice and both earlier
 copies are still on disk and still populated — one stops in 2022, the other in 2025. `doctor`
 names them so you can see they were considered and skipped.
 
@@ -68,5 +68,5 @@ That regenerates the bridge from `intents.yaml`, signs it, imports it and confir
 It needs **PyYAML** (`pip3 install pyyaml`) — the only third-party dependency anywhere in the
 project, and only for this step.
 
-Then read [Writing to FoodNoms](Writing-To-FoodNoms), which has one rule you must know before
+Then read [Writing to Foodnoms](Writing-To-Foodnoms), which has one rule you must know before
 your first `log`.

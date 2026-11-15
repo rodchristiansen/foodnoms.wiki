@@ -78,7 +78,7 @@ entries. Draining now takes an exclusive lock and a second drainer leaves rather
 Each request is also claimed by renaming it out of `pending` before it is read, so a crash
 mid-write leaves it claimed rather than pending.
 
-**Verification giving up too early.** FoodNoms commits through its own WAL, so a write that had
+**Verification giving up too early.** Foodnoms commits through its own WAL, so a write that had
 in fact landed read as missing for a second or two. The request stayed pending, the agent
 retried it, and the entry was logged twice ten seconds apart. Verification now settles before
 declaring failure.

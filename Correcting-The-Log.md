@@ -38,7 +38,7 @@ foodnomsctl edit "Cold brew" --to 2026-09-04
 
 Corrects an entry's macros, scales what was logged, or moves it to another day.
 
-There is no edit-a-logged-entry intent among FoodNoms' 45, so this is delete plus re-log, and
+There is no edit-a-logged-entry intent among Foodnoms' 45, so this is delete plus re-log, and
 the re-log is a quick entry: **the barcode and serving measure do not survive.** It tells you
 before doing it. When they must survive, use `relog`.
 
@@ -50,7 +50,7 @@ Vancouver, enough to slide a late entry onto the next day and change two days' t
 
 The same correction, keeping the food itself.
 
-FoodNoms' log intent selects its food and portion through entity-typed parameters, and Shortcuts
+Foodnoms' log intent selects its food and portion through entity-typed parameters, and Shortcuts
 resolves an entity when the action is *written*, not when it runs. So the only way to keep a
 real food is to bake it in as a literal at build time: `relog` generates a one-shot Shortcut per
 batch with the foods written in, installs it, deletes the originals and runs it.

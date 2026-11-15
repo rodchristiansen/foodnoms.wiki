@@ -1,6 +1,6 @@
 # foodnomsctl guides
 
-`foodnomsctl` gives FoodNoms a command line on macOS. It reads your library straight out of the
+`foodnomsctl` gives Foodnoms a command line on macOS. It reads your library straight out of the
 app's own database and writes through the app's own App Intents, so nothing here depends on an
 API, an account, or a network.
 
@@ -15,7 +15,7 @@ use the tool, because reads and writes have very different requirements.
 | [Getting Started](Getting-Started) | Install, run `doctor`, ask your first questions |
 | [What Runs Unattended](What-Runs-Unattended) | Which commands work over SSH, with the screen locked, from a phone |
 | [Reading Your Library](Reading-Your-Library) | `catalog`, `search`, `resolve`, `day`, `meals`, `barcodes` |
-| [Writing to FoodNoms](Writing-To-FoodNoms) | `log`, `create-food`, the macro rule, what a write costs |
+| [Writing to Foodnoms](Writing-To-Foodnoms) | `log`, `create-food`, the macro rule, what a write costs |
 | [The Write Queue](The-Write-Queue) | Why writes are queued, the drain agent, the locked-Mac problem |
 | [Correcting the Log](Correcting-The-Log) | `delete`, `edit`, and when to reach for `relog` |
 | [The Bridge Shortcut](The-Bridge-Shortcut) | Generating, signing, installing, and naming it |
@@ -26,7 +26,7 @@ use the tool, because reads and writes have very different requirements.
 
 ## The one-paragraph version
 
-Every entry FoodNoms writes is denormalized — it carries the food's name, brand, barcode, unit,
+Every entry Foodnoms writes is denormalized — it carries the food's name, brand, barcode, unit,
 serving measure and full nutrition — so **the log is the library**. Anything you have ever
 scanned or logged is queryable offline, forever, without opening the app. That is what makes a
 CLI worth having: automations stop naming foods by identifiers that rot and start resolving
