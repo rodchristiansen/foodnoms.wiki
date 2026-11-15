@@ -28,7 +28,7 @@ foodnomsctl doctor
 
   [OK]   store /Users/you/Library/Containers/<uuid>/Data/Documents/db.db
          90.3 MB, modified 2026-09-05 19:32
-  [note] ignoring abandoned store ~/Library/Group Containers/group.com.algebraiclabs.foodnoms/FoodNoms.sqlite
+  [note] ignoring abandoned store ~/Library/Group Containers/group.com.algebraiclabs.foodnoms/Foodnoms.sqlite
   [OK]   16495 logged entries, newest 2026-09-05 20:21:44
   [OK]   6340 distinct foods
   [OK]   55 saved meals
